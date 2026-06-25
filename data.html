@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据预处理 | 电商用户行为分析</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header>
+        <h1>电商用户行为静态可视化分析平台</h1>
+        <nav>
+            <a href="index.html">首页总览</a>
+            <a href="data.html">数据预处理</a>
+            <a href="analysis.html">统计可视化分析</a>
+            <a href="cluster.html">用户分层聚类</a>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>1. 数据集来源</h2>
+            <p>采用开源电商订单数据集，包含用户ID、下单时间、商品品类、购买数量、支付金额、收货地区6个核心字段，原始数据5万条。</p>
+        </section>
+        <section>
+            <h2>2. 数据清洗流程</h2>
+            <p>1. 删除完全重复的订单记录；<br>
+            2. 填充支付金额缺失样本；<br>
+            3. 剔除购买数量≤0的异常数据；<br>
+            4. 3σ原则过滤极端大额离群订单。</p>
+        </section>
+        <section>
+            <h2>3. 核心字段说明表</h2>
+            <table border="1" cellpadding="8" cellspacing="0" width="100%">
+                <tr style="background:#f0f5f9">
+                    <th>字段名</th>
+                    <th>数据类型</th>
+                    <th>字段说明</th>
+                </tr>
+                <tr>
+                    <td>user_id</td>
+                    <td>int</td>
+                    <td>用户唯一标识</td>
+                </tr>
+                <tr>
+                    <td>pay_amount</td>
+                    <td>float</td>
+                    <td>订单实付金额</td>
+                </tr>
+                <tr>
+                    <td>goods_type</td>
+                    <td>string</td>
+                    <td>商品所属品类</td>
+                </tr>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <p>课程设计：电商用户行为分析 | 静态网页部署于Gitee Pages</p>
+    </footer>
+</body>
+</html>
